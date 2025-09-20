@@ -3,7 +3,8 @@ import { getProductById, updateProduct, deleteProduct } from "@/lib/products";
 
 export async function GET(request, { params }) {
   try {
-    const product = await getProductById(params.id);
+    const { id } = await params;
+    const product = await getProductById(id);
     if (!product) {
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
@@ -19,8 +20,9 @@ export async function GET(request, { params }) {
 
 export async function PUT(request, { params }) {
   try {
+    const { id } = await params;
     const data = await request.json();
-    const product = await updateProduct(params.id, data);
+    const product = await updateProduct(id, data);
     return NextResponse.json(product);
   } catch (error) {
     console.error("Error in PUT /api/products/[id]:", error);
@@ -33,7 +35,8 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
-    await deleteProduct(params.id);
+    const { id } = await params;
+    await deleteProduct(id);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Error in DELETE /api/products/[id]:", error);
