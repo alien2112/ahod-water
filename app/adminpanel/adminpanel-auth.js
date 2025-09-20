@@ -6,9 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Lock, Eye, EyeOff } from "lucide-react";
-import DashboardContent from "./dashboard-content";
+import AdminPanelContent from "./adminpanel-content";
 
-export default function DashboardAuth() {
+export default function AdminPanelAuth() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -17,7 +17,7 @@ export default function DashboardAuth() {
 
   useEffect(() => {
     // Check if user is already authenticated
-    const authStatus = localStorage.getItem("dashboard_auth");
+    const authStatus = localStorage.getItem("adminpanel_auth");
     if (authStatus === "authenticated") {
       setIsAuthenticated(true);
     }
@@ -26,9 +26,9 @@ export default function DashboardAuth() {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (password === "123") {
+    if (password === "ahod@123") {
       setIsAuthenticated(true);
-      localStorage.setItem("dashboard_auth", "authenticated");
+      localStorage.setItem("adminpanel_auth", "authenticated");
       setError("");
     } else {
       setError("كلمة المرور غير صحيحة");
@@ -37,7 +37,7 @@ export default function DashboardAuth() {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    localStorage.removeItem("dashboard_auth");
+    localStorage.removeItem("adminpanel_auth");
     setPassword("");
   };
 
@@ -133,9 +133,9 @@ export default function DashboardAuth() {
         </div>
       </div>
 
-      {/* Dashboard Content */}
+      {/* Admin Panel Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <DashboardContent />
+        <AdminPanelContent />
       </div>
     </div>
   );

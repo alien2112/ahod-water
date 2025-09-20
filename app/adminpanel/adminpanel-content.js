@@ -42,7 +42,7 @@ import {
 
 const categories = ["قوارير مياه", "كوبونات", "اضافات مميزه"];
 
-export default function DashboardContent() {
+export default function AdminPanelContent() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
